@@ -65,11 +65,19 @@ int	print_conversion(char specifier, va_list *args)
 	return (0);
 }
 
+/*#include <stdio.h>
+
 int	main(void)
 {
-	int	count;
+	int	number;
 
-	count = ft_printf("Nome: Sabrina | Idade: 25 | Desconto: %%\n");
-	ft_printf("Count: %d\n", count);
+	number = 42;
+	ft_printf("char: %c\n", 'A');
+	ft_printf("string: %s\n", "teste");
+	ft_printf("signed: %d, %i\n", -42, 42);
+	ft_printf("unsigned: %u\n", 42u);
+	ft_printf("hex: %x, %X\n", 255u, 255u);
+	ft_printf("percent: %%\n");
+	ft_printf("pointer: %p\n", &number);
 	return (0);
-}
+}*/
