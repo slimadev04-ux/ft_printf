@@ -1,197 +1,185 @@
-*Este projeto foi criado como parte do currículo da 42 por sabsilva.*
-
-<div align="center">
-
 # ft_printf
 
-### Recriando a função `printf()` em C
+<p align="center">
+  <img src="https://img.shields.io/badge/42-ft__printf-000000?logo=42&logoColor=white" alt="42 ft_printf">
+  <img src="https://img.shields.io/badge/Linguagem-C-blue.svg" alt="Linguagem C">
+  <img src="https://img.shields.io/badge/Estado-Concluído-success.svg" alt="Estado Concluído">
+</p>
 
-![Linguagem](https://img.shields.io/badge/linguagem-C-blue.svg)
-![42](https://img.shields.io/badge/42-ft__printf-000000?logo=42)
+<p align="center">
+  <strong>Recriação da função printf() da biblioteca padrão de C</strong>
+</p>
 
-Uma implementação de `ft_printf()` que interpreta uma string de formato,
-processa argumentos variádicos e escreve o resultado na saída padrão.
+<p align="center">
+  Implementação própria de <code>printf()</code> em C, desenvolvida no âmbito do currículo da 42.
+</p>
 
-</div>
+---
 
-## Índice
+## 📖 Sobre o Projeto
 
-- [Descrição](#descrição)
-- [Conversões suportadas](#conversões-suportadas)
-- [Instruções](#instruções)
-- [Explicação do Algoritmo e das Estruturas de Dados](#explicação-do-algoritmo-e-das-estruturas-de-dados)
-- [Recursos](#recursos)
-- [Estrutura do projeto](#estrutura-do-projeto)
+O projeto **ft_printf** consiste em recriar o comportamento da função `printf()` da biblioteca padrão de C.
 
-## Descrição
+O objetivo é desenvolver uma função capaz de interpretar strings de formatação, processar um número variável de argumentos e apresentar os resultados correspondentes na saída padrão.
 
-O objetivo deste projeto, desenvolvido como parte do currículo da **42**, é
-recriar a função `printf()` da biblioteca padrão de C. A função `ft_printf()`
-recebe uma string de formato e uma quantidade variável de argumentos, interpreta
-os especificadores encontrados e escreve os caracteres correspondentes na saída
-padrão.
+Este projeto permite aprofundar conhecimentos sobre **funções variádicas**, especificadores de formato, recursividade e gestão de saída em baixo nível na linguagem C.
 
-O protótipo público é:
+### Protótipo da Função
 
 ```c
-int	ft_printf(const char *format, ...);
-```
-O solicitado foi: 
-
-```c
-int	ft_printf(const char *, ...);
+int ft_printf(const char *format, ...);
 ```
 
-O valor devolvido representa a quantidade de caracteres escritos, incluindo os
-caracteres normais da string e os produzidos pelas conversões especificadas.
+A função devolve o número total de caracteres escritos, incluindo os caracteres normais da string e os produzidos pelas conversões.
 
-### Conversões suportadas
+## 🔤 Conversões Suportadas
 
-| Especificador | Comportamento |
+A implementação suporta os seguintes especificadores de formato:
+
+| Especificador | Descrição |
 |:---:|---|
-| `%c` | Escreve um caractere |
-| `%s` | Escreve uma string; para ponteiro nulo, escreve `(null)` |
-| `%p` | Escreve um endereço em hexadecimal com o prefixo `0x`; ponteiro nulo escreve `(nil)` |
-| `%d` | Escreve um inteiro decimal com sinal |
-| `%i` | Escreve um inteiro decimal com sinal |
-| `%u` | Escreve um inteiro decimal sem sinal |
-| `%x` | Escreve um número hexadecimal com letras minúsculas |
-| `%X` | Escreve um número hexadecimal com letras maiúsculas |
-| `%%` | Escreve o caractere `%` |
+| `%c` | Escreve um único caractere. |
+| `%s` | Escreve uma string. Para ponteiros nulos, apresenta `(null)`. |
+| `%p` | Escreve um endereço de memória em hexadecimal, precedido de `0x`. Para ponteiros nulos, apresenta `(nil)`. |
+| `%d` | Escreve um número inteiro decimal com sinal. |
+| `%i` | Escreve um número inteiro decimal com sinal. |
+| `%u` | Escreve um número inteiro decimal sem sinal. |
+| `%x` | Escreve um número hexadecimal com letras minúsculas. |
+| `%X` | Escreve um número hexadecimal com letras maiúsculas. |
+| `%%` | Escreve o caractere `%`. |
 
-## Instruções
+## ⚙️ Instruções de Utilização
 
-### Compilar
+### Compilação
 
-Para compilar executo:
+Depois de clonar o repositório e aceder à pasta do projeto, executa:
 
-```sh
-make 
+```bash
+make
 ```
 
-O Makefile cria a biblioteca estática `libftprintf.a` dentro de `ft_printf/`.
+Este comando compila os ficheiros e gera a biblioteca estática `libftprintf.a`.
 
-Para limpar os arquivos gerados:
+### Comandos do Makefile
 
-```sh
-make clean
-```
+| Comando | Descrição |
+|---|---|
+| `make` | Compila o projeto. |
+| `make clean` | Remove os ficheiros objeto. |
+| `make fclean` | Remove os ficheiros objeto e a biblioteca compilada. |
+| `make re` | Limpa os ficheiros gerados e recompila o projeto. |
 
-Para remover os ficheiros objetos e a biblioteca:
+### Como Utilizar
 
-```sh
-make fclean
-```
-
-Recompilar: 
-
-```sh
-make re
-```
-
-### Utilizar
-
-Para utilizar a função no meu programa, inclui o cabeçalho:
+Para utilizar a função noutro programa em C, inclui o cabeçalho do projeto:
 
 ```c
 #include "ft_printf.h"
 
-int	main(void)
+int main(void)
 {
-	ft_printf("Olá, %s! Você tem %d mensagens.\n", "Sabrina", 42);
-	return (0);
+    ft_printf("Olá, %s! Tens %d mensagens.\n", "Sabrina", 42);
+    return (0);
 }
 ```
 
-Compile a partir da raiz do repositório, incluindo o caminho do cabeçalho e da
-biblioteca:
+Compila o programa através da ligação à biblioteca gerada:
 
-```sh
+```bash
 cc -Wall -Wextra -Werror -Ift_printf main.c \
-	ft_printf/libftprintf.a -o exemplo
+    ft_printf/libftprintf.a -o exemplo
 ```
 
-## Explicação do Algoritmo e das Estruturas de Dados
+Executa o programa:
 
-### Percurso e interpretação do formato
+```bash
+./exemplo
+```
 
-A função `ft_printf()` percorre a string de formato da esquerda para a direita
-com o índice `i`. Quando o caractere atual não inicia uma conversão, escreve esse
-caractere com `write()` e avança uma posição. Quando encontra `%` seguido de
-outro caractere, envia o caractere seguinte para `print_conversion()` e avança
-duas posições. Assim, cada parte da string é processada uma única vez, sem
-precisar criar uma cópia formatada ou armazenar a saída inteira em memória.
+## 🧠 Algoritmo e Estruturas de Dados
 
-`print_conversion()` escolhe a rotina de impressão de acordo com o
-especificador. Antes de ler cada argumento, usa `va_arg()` com o tipo esperado
-pela conversão: por exemplo, `int` para `%d` e `%i`, `char *` para `%s` e
-`unsigned int` para `%u`, `%x` e `%X`. Essa correspondência é necessária porque
-os argumentos variádicos não carregam informação de tipo que a função possa
-consultar em execução.
+### 1. Percurso e Interpretação da String de Formato
 
-### Gestão dos argumentos variádicos
+A função `ft_printf()` percorre a string de formato da esquerda para a direita, utilizando um índice (`i`).
 
-`va_list` representa o estado de leitura da sequência de argumentos recebida
-por `ft_printf()`. `va_start()` inicializa esse estado; cada chamada a
-`va_arg()` obtém o argumento seguinte e avança a posição de leitura; por fim,
-`va_end()` encerra o seu uso.
+- Quando o caractere atual não corresponde ao símbolo `%`, é escrito diretamente através de `write()`.
+- Quando encontra `%`, o caractere seguinte é interpretado como um especificador de conversão e enviado para a função `print_conversion()`.
 
-`print_conversion()` recebe um ponteiro para `va_list` para consumir
-diretamente a mesma sequência iniciada por `ft_printf()`. Desse modo, depois de
-tratar uma conversão, a próxima chamada a `va_arg()` continua no argumento
-seguinte, em vez de ler uma cópia independente do estado.
+Esta abordagem permite processar a string numa única passagem, sem criar uma string formatada intermédia nem armazenar toda a saída em memória.
 
-### Conversões numéricas e recursividade
+### 2. Gestão dos Argumentos Variádicos
 
-As rotinas numéricas convertem os valores sem criar strings temporárias:
+A implementação utiliza a biblioteca `<stdarg.h>` para gerir um número variável de argumentos.
 
-- Para inteiros decimais, `ft_putnbr_fd()` divide o valor por 10. A chamada
-  a recursividadw processa primeiro os algarismos mais significativos; ao retornar,
-  escreve o último algarismo de cada nível. Para números negativos, escreve `-`
-  e trabalha com o valor positivo armazenado em `long`, o que também permite
-  tratar o menor valor de `int`.
-- Para valores sem sinal, `ft_unsigned_fd()` aplica a mesma estratégia em base
-  10. A divisão sucessiva separa os algarismos e a ordem de retorno da
-  recursividade os escreve da esquerda para a direita.
-- Para `%x` e `%X`, `ft_unsignedhexa()` divide por 16 e usa o resto como índice
-  na tabela de dígitos hexadecimais. A tabela escolhida depende de `%x` ou `%X`.
-- Para `%p`, `ft_putptr_fd()` escreve o prefixo `0x`, converte o endereço para
-  `unsigned long` e delega os dígitos a `ft_unsignedlonghexa_fd()`, que também
-  divide por 16 recursivamente. Um ponteiro nulo é tratado separadamente e
-  escrito como `(nil)`.
+São utilizadas as seguintes macros:
 
-As rotinas auxiliares devolvem a quantidade de caracteres que escrevem.
-`ft_printf()` soma esses valores ao contador `count`; isso permite devolver a
-contagem total sem percorrer novamente o texto produzido.
+- `va_list`: Armazena o estado da lista de argumentos variádicos.
+- `va_start()`: Inicializa a lista de argumentos.
+- `va_arg()`: Obtém o argumento seguinte, utilizando o tipo esperado.
+- `va_end()`: Termina a utilização da lista de argumentos.
 
-### Estruturas de dados e decisões
+A função `print_conversion()` recebe um ponteiro para `va_list`, permitindo consumir os argumentos da mesma sequência inicializada por `ft_printf()`.
 
-A estrutura principal é `va_list`, necessária para acessar de forma ordenada
-os argumentos variádicos. Os índices e contadores (`i` e `count`) são variáveis
-inteiras simples: um acompanha a leitura do formato e o outro contabiliza a
-saída.
+Cada especificador deve obter o argumento correspondente com o tipo correto, uma vez que os argumentos variádicos não disponibilizam informação de tipo durante a execução.
 
-Não é usada uma lista, vetor de conversões ou buffer de resultado. O formato é
-processado em fluxo, caractere a caractere, e cada valor é escrito assim que é
-convertido. Essa escolha mantém o uso de memória baixo e evita alocação
-dinâmica para montar uma string intermediária. A recursividade nas conversões
-numéricas foi escolhida para escrever os algarismos na ordem correta sem
-precisar inverter uma sequência de restos ou reservar um buffer temporário.
+### 3. Conversões Numéricas e Recursividade
 
-## Recursos
+As conversões numéricas são realizadas através de funções recursivas, evitando a necessidade de criar strings temporárias ou buffers alocados dinamicamente.
+
+**Inteiros decimais — `ft_putnbr_fd()`**
+
+- Utiliza a divisão por 10 para separar os algarismos.
+- A recursividade permite escrever primeiro os algarismos mais significativos.
+- Os números negativos são tratados através da escrita do sinal `-` e da conversão do valor para `long`, permitindo também tratar corretamente o menor valor de `int`.
+
+**Inteiros sem sinal — `ft_unsigned_fd()`**
+
+- Aplica a mesma estratégia de divisão recursiva em base 10.
+- Escreve números decimais sem sinal.
+
+**Valores hexadecimais — `ft_unsignedhexa_fd()`**
+
+- Converte os números utilizando a base 16.
+- Utiliza o resto da divisão como índice numa tabela de caracteres hexadecimais.
+- Seleciona letras minúsculas ou maiúsculas consoante o especificador (`%x` ou `%X`).
+
+**Ponteiros — `ft_putptr_fd()`**
+
+- Escreve o prefixo `0x`.
+- Converte o endereço do ponteiro para `unsigned long`.
+- Delega a escrita dos algarismos hexadecimais à função `ft_unsignedlonghexa_fd()`.
+- Trata separadamente os ponteiros nulos, apresentando `(nil)`.
+
+### 4. Estruturas de Dados e Decisões de Implementação
+
+A principal estrutura utilizada é `va_list`, necessária para aceder sequencialmente aos argumentos variádicos.
+
+São também utilizadas duas variáveis inteiras fundamentais:
+
+- `i`: Controla a posição atual na string de formato.
+- `count`: Contabiliza o número total de caracteres escritos.
+
+A implementação não necessita de arrays, listas ligadas ou buffers para armazenar o resultado.
+
+É utilizada uma abordagem de **processamento em fluxo**, na qual cada caractere é interpretado e escrito assim que é processado.
+
+Esta decisão permite reduzir a utilização de memória, evitar alocações dinâmicas desnecessárias e manter a implementação simples e eficiente.
+
+A recursividade nas conversões numéricas permite escrever os algarismos pela ordem correta, sem necessidade de inverter sequências ou utilizar buffers temporários.
+
+## 📚 Recursos e Referências
+
+Os seguintes recursos foram utilizados durante o desenvolvimento:
 
 - Enunciado oficial do projeto **ft_printf** da 42 (`en.subject.pdf`).
 - Documentação da linguagem C e da biblioteca padrão.
-- Documentação de `<stdarg.h>` para `va_list`, `va_start`, `va_arg` e `va_end`.
+- Documentação de `<stdarg.h>` para gestão de argumentos variádicos.
 - Manual da chamada de sistema `write()`.
-- Comportamento da função `printf()` da biblioteca padrão, utilizado como
-  referência para as conversões.
-- **Inteligência Artificial (ChatGPT/Claude):** utilizada como ferramenta de apoio
-  para esclarecer conceitos de C e funções variádicas, discutir decisões de
-  implementação.
-- **Vibe Coding:** utilizado como apoio à organização e estruturação do projeto, ajudando a planear a distribuição dos ficheiros, a organização das funções e a estrutura geral do código.
+- Comportamento da função `printf()` da biblioteca padrão, utilizado como referência para as conversões.
+- **Inteligência Artificial (ChatGPT / Claude):** utilizada como ferramenta de apoio para esclarecer conceitos da linguagem C, compreender funções variádicas e discutir decisões de implementação.
+- **Vibe Coding:** utilizado como apoio à organização e estruturação do projeto, nomeadamente no planeamento da distribuição dos ficheiros e da organização das funções.
 
-## Estrutura do projeto
+## 📁 Estrutura do Projeto
 
 ```text
 ft_printf/
@@ -207,6 +195,14 @@ ft_printf/
 └── README.md
 ```
 
-## Autora
+## 👩‍💻 Autora
 
-**sabsilva** — estudante da 42.
+**sabsilva**
+
+Estudante da 42 Common Core
+
+---
+
+<p align="center">
+  Desenvolvido com ❤️ e C
+</p>
